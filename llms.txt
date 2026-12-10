@@ -1,0 +1,17 @@
+# Naman Khater
+
+> Full-stack software engineer at GEP Worldwide in Mumbai, India. Builds enterprise web apps (Angular, ASP.NET, React, Node.js), VS Code extensions (280+ installs) and AI developer tooling with the Model Context Protocol. Open to Senior SDE and full-stack roles, India or remote.
+
+## Pages
+
+- [About](https://namankhater.com/about/): who Naman is, what he works on, background and skills
+- [Resume](https://namankhater.com/resume/): experience, projects, skills and education
+- [Projects](https://namankhater.com/projects/): ECIP, VS Code extensions and full-stack apps
+- [ECIP case study](https://namankhater.com/projects/ecip/): code-intelligence platform serving context to AI assistants over MCP
+
+## Contact
+
+- [Email](mailto:naman22khater@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/naman-22-khater/)
+- [GitHub](https://github.com/MadMaxINDIAN)
+- [VS Code Marketplace](https://marketplace.visualstudio.com/publishers/Naman09Khater)

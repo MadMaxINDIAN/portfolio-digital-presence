@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ECIP: Enterprise Code Intelligence Platform — Case Study by Naman Khater</title>
+    <meta name="description" content="ECIP case study: 8 TypeScript microservices that index 50+ repositories and give Copilot, Cursor and Claude Code branch-aware code context over MCP.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://namankhater.com/projects/ecip/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050816">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://namankhater.com/projects/ecip/">
+    <meta property="og:title" content="ECIP: Enterprise Code Intelligence Platform — case study">
+    <meta property="og:description" content="How ECIP gives AI coding assistants precise, branch-aware context across 50+ repositories via MCP.">
+    <meta property="og:site_name" content="Naman Khater">
+    <meta property="og:image" content="https://namankhater.com/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Naman Khater — Full-Stack Software Engineer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://namankhater.com/assets/og-image.jpg">
+
+    <link rel="stylesheet" href="/assets/site.css">
+    <style>
+        .arch .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+        .arch .box.hl { stroke: var(--accent); }
+        .arch .box.side { stroke-dasharray: 5 4; }
+        .arch .t { fill: var(--text); font: 600 14px var(--sans); }
+        .arch .s { fill: var(--text-dim); font: 12px var(--sans); }
+        .arch .edge { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+        .arch .edge.dash { stroke: var(--text-dim); stroke-dasharray: 4 4; }
+        .arch .lbl { fill: var(--accent-2); font: 600 11px var(--mono); letter-spacing: .5px; }
+        .arch marker path { fill: var(--accent); }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://namankhater.com/projects/ecip/#software",
+                "name": "ECIP — Enterprise Code Intelligence Platform",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Linux (Docker, Kubernetes)",
+                "description": "Microservices platform that indexes enterprise GitHub repositories and serves branch-aware, semantically relevant code context to AI coding assistants over the Model Context Protocol.",
+                "author": { "@id": "https://namankhater.com/#person" },
+                "keywords": "code search, MCP, embeddings, pgvector, Tree-sitter, LSP, TypeScript, microservices"
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://namankhater.com/projects/ecip/#webpage",
+                "url": "https://namankhater.com/projects/ecip/",
+                "name": "ECIP: Enterprise Code Intelligence Platform — case study",
+                "isPartOf": { "@id": "https://namankhater.com/#website" },
+                "about": { "@id": "https://namankhater.com/projects/ecip/#software" },
+                "author": { "@id": "https://namankhater.com/#person" },
+                "breadcrumb": {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://namankhater.com/" },
+                        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://namankhater.com/projects/" },
+                        { "@type": "ListItem", "position": 3, "name": "ECIP", "item": "https://namankhater.com/projects/ecip/" }
+                    ]
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="site-name" href="/">Naman Khater</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="/about/">About</a>
+                <a href="/resume/">Resume</a>
+                <a href="/projects/" aria-current="page">Projects</a>
+                <a href="/#desktop">Interactive site</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <p class="eyebrow">Case study · 2025 – Present</p>
+        <h1>ECIP: Enterprise Code Intelligence Platform</h1>
+        <p class="lede">A search engine for code that AI assistants can call. ECIP indexes 50+ large repositories and hands GitHub Copilot, Cursor and Claude Code just the context they need, branch by branch, over the Model Context Protocol (MCP).</p>
+
+        <ul class="stats" aria-label="Key numbers">
+            <li><strong>8</strong><span>independent microservices</span></li>
+            <li><strong>475 ms</strong><span>p95 retrieval latency</span></li>
+            <li><strong>1,434+</strong><span>unit tests</span></li>
+            <li><strong>50+</strong><span>repositories indexed</span></li>
+        </ul>
+
+        <h2 id="problem">Problem</h2>
+        <p>In an enterprise codebase spread over dozens of repositories, an AI assistant only sees what fits in its context window. Paste in too little and it guesses; paste in too much and quality drops, because models attend poorly to material buried in the middle of a long prompt (the "lost in the middle" effect). Developers end up hunting across repos by hand to feed the assistant, and lose their place in the work they were doing.</p>
+
+        <h2 id="role">My role</h2>
+        <p>Solo architect and developer: system design, all 8 services, the indexing and retrieval pipeline, the MCP integration, infrastructure, testing, and the licensing and billing layer.</p>
+
+        <h2 id="architecture">Architecture</h2>
+        <figure>
+            <svg class="arch" viewBox="0 0 760 372" role="img" aria-labelledby="arch-title arch-desc">
+                <title id="arch-title">ECIP data flow</title>
+                <desc id="arch-desc">GitHub repositories are parsed by a branch-aware indexer using Tree-sitter and LSP. Changes flow through Kafka to an embedding service using Voyage AI. Vectors and metadata are stored in PostgreSQL with pgvector, with Redis as a cache. A retrieval service ranks results, federated MCP servers expose them through a registry, and AI assistants such as GitHub Copilot, Cursor and Claude Code call those servers. A licensing and metering service using Ed25519 signatures, Stripe metering and feature gates sits beside the MCP layer.</desc>
+                <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0,0 L10,5 L0,10 z"/>
+                    </marker>
+                </defs>
+
+                <text class="lbl" x="10" y="18">INDEX</text>
+                <rect class="box" x="10" y="28" width="160" height="80" rx="10"/>
+                <text class="t" x="24" y="54">GitHub repos</text>
+                <text class="s" x="24" y="74">50+ repositories</text>
+                <text class="s" x="24" y="92">every active branch</text>
+
+                <rect class="box" x="203" y="28" width="160" height="80" rx="10"/>
+                <text class="t" x="217" y="54">Indexer</text>
+                <text class="s" x="217" y="74">Tree-sitter + LSP</text>
+                <text class="s" x="217" y="92">branch-aware symbols</text>
+
+                <rect class="box" x="396" y="28" width="160" height="80" rx="10"/>
+                <text class="t" x="410" y="54">Event stream</text>
+                <text class="s" x="410" y="74">Kafka</text>
+                <text class="s" x="410" y="92">incremental updates</text>
+
+                <rect class="box" x="589" y="28" width="160" height="80" rx="10"/>
+                <text class="t" x="603" y="54">Embeddings</text>
+                <text class="s" x="603" y="74">Voyage AI</text>
+                <text class="s" x="603" y="92">1024-dim vectors</text>
+
+                <path class="edge" d="M170,68 H201" marker-end="url(#arrow)"/>
+                <path class="edge" d="M363,68 H394" marker-end="url(#arrow)"/>
+                <path class="edge" d="M556,68 H587" marker-end="url(#arrow)"/>
+                <path class="edge" d="M669,108 V196" marker-end="url(#arrow)"/>
+
+                <text class="lbl" x="10" y="190">SERVE</text>
+                <rect class="box hl" x="10" y="200" width="160" height="80" rx="10"/>
+                <text class="t" x="24" y="226">AI assistants</text>
+                <text class="s" x="24" y="246">Copilot · Cursor</text>
+                <text class="s" x="24" y="264">Claude Code</text>
+
+                <rect class="box" x="203" y="200" width="160" height="80" rx="10"/>
+                <text class="t" x="217" y="226">MCP servers</text>
+                <text class="s" x="217" y="246">federated per repo</text>
+                <text class="s" x="217" y="264">registry discovery</text>
+
+                <rect class="box" x="396" y="200" width="160" height="80" rx="10"/>
+                <text class="t" x="410" y="226">Retrieval</text>
+                <text class="s" x="410" y="246">semantic + symbol</text>
+                <text class="s" x="410" y="264">ranking, p95 475 ms</text>
+
+                <rect class="box" x="589" y="200" width="160" height="80" rx="10"/>
+                <text class="t" x="603" y="226">Storage</text>
+                <text class="s" x="603" y="246">PostgreSQL + pgvector</text>
+                <text class="s" x="603" y="264">Redis cache</text>
+
+                <path class="edge" d="M589,240 H558" marker-end="url(#arrow)"/>
+                <path class="edge" d="M396,240 H365" marker-end="url(#arrow)"/>
+                <path class="edge" d="M203,240 H172" marker-end="url(#arrow)"/>
+
+                <rect class="box side" x="203" y="312" width="353" height="50" rx="10"/>
+                <text class="t" x="217" y="335">Licensing and metering</text>
+                <text class="s" x="217" y="353">Ed25519-signed licences · Stripe usage metering · FeatureGate</text>
+                <path class="edge dash" d="M283,280 V310"/>
+            </svg>
+            <figcaption>Simplified data flow, grouped by function. The 8 services, 19 containers in total, run on Docker locally and on Kubernetes.</figcaption>
+        </figure>
+
+        <h2 id="decisions">How it works</h2>
+        <ul>
+            <li><strong>Branch-aware indexing.</strong> Tree-sitter parses every file and LSP resolves symbols, so a query against a feature branch returns that branch's code rather than whatever is on main.</li>
+            <li><strong>Semantic plus structural retrieval.</strong> Code chunks are embedded with Voyage AI (1024 dimensions) and stored in PostgreSQL with pgvector. Results are ranked on both meaning and symbol structure, with Redis caching hot queries.</li>
+            <li><strong>Federated MCP.</strong> Each repository is served by its own MCP server, and a registry lets an assistant discover and query servers across repos, so cross-repo questions work without one giant index.</li>
+            <li><strong>Built to be sold.</strong> Licences are signed with Ed25519, usage is metered through Stripe, and a feature-gate service controls plan limits.</li>
+        </ul>
+
+        <h2 id="stack">Stack</h2>
+        <ul class="tags" aria-label="Tech stack">
+            <li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>pgvector</li><li>Redis</li><li>Kafka</li>
+            <li>Tree-sitter</li><li>LSP</li><li>Voyage AI</li><li>MCP</li><li>Docker</li><li>Kubernetes</li><li>Stripe</li>
+        </ul>
+
+        <h2 id="results">Results</h2>
+        <ul>
+            <li>475 ms p95 retrieval latency across 50+ indexed repositories.</li>
+            <li>Works with the assistants developers already use (GitHub Copilot, Cursor and Claude Code) through standard MCP, with no editor plugin to install.</li>
+            <li>8 independently deployable services in a 19-container stack, covered by 1,434+ unit tests.</li>
+        </ul>
+
+        <h2 id="source">Source and demo</h2>
+        <p>ECIP's source is private. I'm happy to walk through the architecture or give a live demo: <a href="mailto:naman22khater@gmail.com?subject=ECIP%20demo">email me</a>.</p>
+
+        <p><a href="/projects/">← All projects</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>© Naman Khater</span>
+            <a href="/about/">About</a>
+            <a href="/resume/">Resume</a>
+            <a href="mailto:naman22khater@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/naman-22-khater/">LinkedIn</a>
+            <a href="https://github.com/MadMaxINDIAN">GitHub</a>
+        </div>
+    </footer>
+</body>
+</html>

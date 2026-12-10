@@ -3,27 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naman Khater — Software Engineer | Full-Stack Developer</title>
+    <title>Naman Khater — Full-Stack Software Engineer</title>
+
+    <!-- Skip the intro screen for return visits in this tab, or when linked to /#desktop -->
+    <script>
+        try {
+            if (location.hash === '#desktop' || sessionStorage.getItem('introSeen')) {
+                document.documentElement.classList.add('intro-closed');
+            }
+        } catch (e) {}
+    </script>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Naman Khater is a Full-Stack Software Engineer at GEP Worldwide with 3+ years of experience building scalable enterprise apps, VS Code extensions (280+ installs), and developer tools.">
-    <meta name="keywords" content="Naman Khater, Software Engineer, Full-Stack Developer, React, Angular, Node.js, TypeScript, VS Code Extensions, GEP Worldwide, Mumbai">
+    <meta name="description" content="Naman Khater is a full-stack software engineer at GEP Worldwide in Mumbai. He builds enterprise apps, AI developer tools and VS Code extensions (280+ installs).">
     <meta name="author" content="Naman Khater">
     <meta name="robots" content="index, follow">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://namankhater.com/">
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://namankhater.com/">
-    <meta property="og:title" content="Naman Khater — Software Engineer | Full-Stack Developer">
-    <meta property="og:description" content="Full-Stack Software Engineer with 3+ years at GEP Worldwide. Building scalable enterprise apps and VS Code extensions with 280+ installs.">
-    <meta property="og:site_name" content="Naman Khater Portfolio">
+    <meta property="og:title" content="Naman Khater — Full-Stack Software Engineer">
+    <meta property="og:description" content="Full-stack software engineer at GEP Worldwide. Enterprise apps, VS Code extensions with 280+ installs, and AI tooling with MCP.">
+    <meta property="og:site_name" content="Naman Khater">
     <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://namankhater.com/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Naman Khater — Full-Stack Software Engineer">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Naman Khater — Software Engineer">
-    <meta name="twitter:description" content="Full-Stack Software Engineer with 3+ years at GEP Worldwide. Building scalable enterprise apps and VS Code extensions with 280+ installs.">
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Naman Khater — Full-Stack Software Engineer">
+    <meta name="twitter:description" content="Full-stack software engineer at GEP Worldwide. Enterprise apps, VS Code extensions with 280+ installs, and AI tooling with MCP.">
+    <meta name="twitter:image" content="https://namankhater.com/assets/og-image.jpg">
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#050816">
@@ -33,35 +47,49 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Naman Khater",
-        "url": "https://namankhater.com/",
-        "jobTitle": "Software Engineer",
-        "worksFor": {
-            "@type": "Organization",
-            "name": "GEP Worldwide"
-        },
-        "knowsAbout": ["JavaScript", "TypeScript", "React", "Angular", "Node.js", "ASP.NET", "Python", "AWS", "Azure", "MongoDB", "PostgreSQL", "Docker", "VS Code Extensions"],
-        "sameAs": [
-            "https://www.linkedin.com/in/naman-22-khater/",
-            "https://github.com/MadMaxINDIAN",
-            "https://marketplace.visualstudio.com/publishers/Naman09Khater"
-        ],
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mumbai",
-            "addressCountry": "IN"
-        },
-        "alumniOf": {
-            "@type": "EducationalOrganization",
-            "name": "NIT Surat"
-        }
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://namankhater.com/#website",
+                "url": "https://namankhater.com/",
+                "name": "Naman Khater",
+                "publisher": { "@id": "https://namankhater.com/#person" },
+                "inLanguage": "en"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://namankhater.com/#person",
+                "name": "Naman Khater",
+                "givenName": "Naman",
+                "familyName": "Khater",
+                "url": "https://namankhater.com/",
+                "image": "https://namankhater.com/assets/og-image.jpg",
+                "email": "mailto:naman22khater@gmail.com",
+                "jobTitle": "Software Engineer",
+                "description": "Full-stack software engineer at GEP Worldwide building enterprise applications, VS Code extensions and AI developer tooling.",
+                "worksFor": { "@type": "Organization", "name": "GEP Worldwide", "url": "https://www.gep.com/" },
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Sardar Vallabhbhai National Institute of Technology, Surat",
+                    "alternateName": ["SVNIT", "NIT Surat"]
+                },
+                "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+                "knowsAbout": ["Full-stack web development", "TypeScript", "JavaScript", "Angular", "React", "Node.js", "ASP.NET", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "VS Code extension development", "Model Context Protocol (MCP)", "Generative AI integration", "Code search and retrieval"],
+                "sameAs": [
+                    "https://www.linkedin.com/in/naman-22-khater/",
+                    "https://github.com/MadMaxINDIAN",
+                    "https://marketplace.visualstudio.com/publishers/Naman09Khater"
+                ]
+            }
+        ]
     }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Fonts load without blocking first paint -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
     <style>
         * {
@@ -1897,40 +1925,93 @@
             #resume-printable .resume-item-subtitle { color: #0066cc !important; }
             #resume-printable * { color: #000 !important; }
         }
+
+        /* ============ PLAIN FIRST SCREEN (for skimmers) ============ */
+        html:not(.intro-closed) body { overflow: hidden; }
+        html.intro-closed #intro { display: none; }
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            padding: 48px 24px;
+            background:
+                radial-gradient(circle at 85% 10%, rgba(145, 94, 255, .28), transparent 45%),
+                radial-gradient(circle at 5% 100%, rgba(0, 212, 255, .16), transparent 50%),
+                #050816;
+            color: #dde4fb;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .intro-inner { max-width: 720px; margin: auto; width: 100%; }
+        .intro-skip {
+            position: absolute; left: 16px; top: -60px; z-index: 3001;
+            background: #3fd0ff; color: #050816; font-weight: 700;
+            padding: 10px 16px; border-radius: 8px; text-decoration: none;
+        }
+        .intro-skip:focus { top: 16px; }
+        .intro-eyebrow {
+            font: 600 14px/1.5 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+            color: #3fd0ff; letter-spacing: .5px; margin: 0 0 14px;
+        }
+        #intro h1 {
+            font-size: clamp(2.6rem, 8vw, 4.6rem);
+            line-height: 1.02; letter-spacing: -1.5px;
+            color: #fff; margin: 0 0 20px; font-weight: 700;
+        }
+        .intro-summary { font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.6; color: #b8c2e0; margin: 0 0 28px; max-width: 62ch; }
+        .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+        .intro-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 22px; border-radius: 10px;
+            font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2;
+            text-decoration: none; cursor: pointer;
+            border: 1px solid #3fd0ff; color: #3fd0ff; background: transparent;
+        }
+        .intro-btn.primary { background: #3fd0ff; color: #050816; }
+        .intro-btn.ghost { border-color: rgba(221, 228, 251, .3); color: #dde4fb; }
+        .intro-btn:hover { filter: brightness(1.1); }
+        .intro-btn:focus-visible, .intro-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .intro-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; margin: 0; padding: 0; list-style: none; }
+        .intro-links a { color: #9aa3c4; text-underline-offset: 3px; }
+        .intro-links a:hover { color: #fff; }
+        @media (max-width: 520px) {
+            #intro { align-items: flex-start; padding-top: 56px; }
+            .intro-btn { flex: 1 1 auto; justify-content: center; }
+        }
     </style>
 </head>
 <body>
-    <!-- SEO: Accessible heading for search engines (visually hidden) -->
-    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Naman Khater — Full-Stack Software Engineer</h1>
-
-    <!-- Noscript fallback for SEO crawlers and users without JS -->
-    <noscript>
-        <div style="max-width:700px;margin:40px auto;padding:20px;font-family:sans-serif;color:#333;">
-            <h2>Naman Khater — Software Engineer</h2>
-            <p>Full-Stack Software Engineer at GEP Worldwide with 3+ years of experience building scalable enterprise applications. Published 3 VS Code extensions with 280+ installs.</p>
-            <h3>Experience</h3>
-            <ul>
-                <li><strong>Software Engineer</strong> — GEP Solutions, Navi Mumbai (Jun 2023 – Present)</li>
-                <li><strong>Software Engineer Intern</strong> — GEP Worldwide, Mumbai (May 2022 – Jul 2022)</li>
-            </ul>
-            <h3>Skills</h3>
-            <p>JavaScript, TypeScript, React, Angular, Node.js, ASP.NET, Python, AWS, Azure, MongoDB, PostgreSQL, Docker, VS Code Extension API, Generative AI</p>
-            <h3>Projects</h3>
-            <ul>
-                <li><strong>ECIP</strong> — Enterprise Code Intelligence Platform with 8 microservices and MCP integration</li>
-                <li><strong>MongoDB Architect</strong> — VS Code extension for visual schema modeling (197+ installs)</li>
-                <li><strong>Data Format Converter</strong> — JSON/XML/YAML converter extension (49+ installs)</li>
-                <li><strong>JSON Mapper</strong> — Visual JSON transformation tool (34+ installs)</li>
-            </ul>
-            <h3>Connect</h3>
-            <ul>
-                <li><a href="https://www.linkedin.com/in/naman-22-khater/">LinkedIn</a></li>
-                <li><a href="https://github.com/MadMaxINDIAN">GitHub</a></li>
-                <li><a href="https://marketplace.visualstudio.com/publishers/Naman09Khater">VS Code Marketplace</a></li>
-                <li><a href="mailto:naman22khater@gmail.com">naman22khater@gmail.com</a></li>
+    <!-- Plain first screen: who, what, and the two things most visitors want -->
+    <section id="intro" aria-labelledby="intro-name">
+        <a class="intro-skip" href="/resume/">Skip to resume</a>
+        <div class="intro-inner">
+            <p class="intro-eyebrow">Full-Stack Software Engineer · GEP Worldwide · Mumbai</p>
+            <h1 id="intro-name">Naman Khater</h1>
+            <p class="intro-summary">I build enterprise web apps with Angular, ASP.NET, React and Node.js, and ship generative-AI features to production. On the side I make developer tools: three VS Code extensions with 280+ installs, and ECIP, which gives AI coding assistants precise context across 50+ repositories. Open to Senior SDE and full-stack roles, in India or remote.</p>
+            <div class="intro-actions">
+                <a class="intro-btn primary" href="/resume/">Resume</a>
+                <a class="intro-btn" href="mailto:naman22khater@gmail.com">Contact</a>
+                <button class="intro-btn ghost" type="button" id="enterDesktopBtn" onclick="enterDesktop()" hidden>Explore the interactive site →</button>
+            </div>
+            <ul class="intro-links" aria-label="More">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/projects/ecip/">ECIP case study</a></li>
+                <li><a href="/projects/">All projects</a></li>
+                <li><a href="https://www.linkedin.com/in/naman-22-khater/" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/MadMaxINDIAN" rel="noopener">GitHub</a></li>
             </ul>
         </div>
-    </noscript>
+    </section>
+    <script>
+        // The interactive desktop needs JavaScript, so its button is only shown when JS runs.
+        document.getElementById('enterDesktopBtn').hidden = false;
+        function enterDesktop() {
+            document.documentElement.classList.add('intro-closed');
+            try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+        }
+    </script>
 
     <!-- Boot Screen -->
     <div id="bootScreen">
@@ -2058,7 +2139,8 @@ Building developer tools that developers actually love.</span>
 }</span>
 
 <span class="terminal-prompt">naman@macbook ~ %</span> <span class="terminal-output">webmcp status</span>
-<span class="terminal-output" id="webmcp-status-line" style="color: var(--green);">checking navigator.modelContext...</span>
+<span class="terminal-output" id="webmcp-status-line" style="color: var(--green);">navigator.modelContext: 3 tools (get_resume, list_projects, contact)</span>
+<span class="terminal-output" id="webmcp-sample-line" style="color: var(--text-dim);">ask an AI agent in your browser to call them</span>
 
 <span class="terminal-prompt">naman@macbook ~ %</span> <span class="terminal-cursor"></span>
                 </div>
@@ -2336,7 +2418,7 @@ export class JSONMapper {
 
                                         <div class="resume-item">
                                             <div class="resume-item-title">Software Engineer</div>
-                                            <div class="resume-item-subtitle">GEP Solutions, Navi Mumbai • Jun 2023 – Present</div>
+                                            <div class="resume-item-subtitle">GEP Worldwide, Navi Mumbai • Jun 2023 – Present</div>
                                             <div class="resume-item-description">
                                                 • Low-code solutions (Angular, ASP.NET), 30% faster feature development, 15+ modules<br/>
                                                 • Full development lifecycle, 20% scalability improvement<br/>
@@ -2449,7 +2531,7 @@ export class JSONMapper {
 
                     <div class="experience-item">
                         <div class="experience-title">Software Engineer</div>
-                        <div class="experience-company">GEP Solutions, Navi Mumbai • Jun 2023 – Present</div>
+                        <div class="experience-company">GEP Worldwide, Navi Mumbai • Jun 2023 – Present</div>
                         <div class="experience-desc">• Low-code solutions (Angular, ASP.NET), 30% faster feature dev, 15+ modules</div>
                         <div class="experience-desc">• Full dev lifecycle, 20% scalability improvement</div>
                         <div class="experience-desc">• GenAI integration, 40% efficiency boost</div>
@@ -2569,10 +2651,10 @@ export class JSONMapper {
                     <div style="padding:20px;text-align:center;">
                         <div style="font-size:14px;color:var(--text-dim);margin-bottom:24px;">Type anything and hit Search — it opens real Google results in a new tab</div>
                         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-                            <a onclick="window.open('https://www.google.com/search?q=Naman+Khater+Software+Engineer','_blank')" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">Naman Khater</a>
-                            <a onclick="window.open('https://www.google.com/search?q=GEP+Worldwide+Software+Engineer','_blank')" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">GEP Worldwide</a>
-                            <a onclick="window.open('https://www.google.com/search?q=MongoDB+Architect+VS+Code+Extension','_blank')" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">MongoDB Architect Extension</a>
-                            <a onclick="window.open('https://www.google.com/search?q=Model+Context+Protocol+MCP','_blank')" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">MCP Protocol</a>
+                            <a href="https://www.google.com/search?q=Naman+Khater+Software+Engineer" target="_blank" rel="nofollow noopener noreferrer" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">Naman Khater</a>
+                            <a href="https://www.google.com/search?q=GEP+Worldwide+Software+Engineer" target="_blank" rel="nofollow noopener noreferrer" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">GEP Worldwide</a>
+                            <a href="https://www.google.com/search?q=MongoDB+Architect+VS+Code+Extension" target="_blank" rel="nofollow noopener noreferrer" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">MongoDB Architect Extension</a>
+                            <a href="https://www.google.com/search?q=Model+Context+Protocol+MCP" target="_blank" rel="nofollow noopener noreferrer" style="padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;">MCP Protocol</a>
                         </div>
                     </div>
                 </div>
@@ -2954,7 +3036,7 @@ Building developer tools that developers actually love.</span>
 
                 <div class="experience-item">
                     <div class="experience-title">Software Engineer</div>
-                    <div class="experience-company">GEP Solutions, Navi Mumbai • Jun 2023 – Present</div>
+                    <div class="experience-company">GEP Worldwide, Navi Mumbai • Jun 2023 – Present</div>
                     <div class="experience-desc">• Low-code solutions (Angular, ASP.NET), 30% faster feature dev, 15+ modules</div>
                     <div class="experience-desc">• Full dev lifecycle, 20% scalability improvement</div>
                     <div class="experience-desc">• GenAI integration, 40% efficiency boost</div>
@@ -3581,173 +3663,200 @@ Building developer tools that developers actually love.</span>
         })();
     </script>
 
-    <!-- ============ WEBMCP — navigator.modelContext ============ -->
+    <!-- ============ WEBMCP — navigator.modelContext ============
+         Three read-only tools for AI agents running in the visitor's browser.
+         Works with a native navigator.modelContext (registerTool or provideContext)
+         and falls back to a small polyfill so the tools can be inspected and tested. -->
     <script>
     (function () {
         'use strict';
 
-        // ── Polyfill for browsers without native WebMCP support ──────────────
-        if (!('modelContext' in navigator)) {
-            const _tools = {};
-            navigator.modelContext = {
-                registerTool: function (def) {
-                    _tools[def.name] = def;
-                },
-                _tools: _tools          // exposed for inspection / testing
-            };
-        }
+        var SITE = 'https://namankhater.com';
+        var EMAIL = 'naman22khater@gmail.com';
 
-        // ── Tool data ─────────────────────────────────────────────────────────
-        var PROFILE = {
+        var RESUME = {
             name: 'Naman Khater',
-            role: 'Full-Stack Software Engineer',
-            bio: '3+ years at GEP Worldwide building scalable enterprise applications, VS Code extensions with 280+ installs, and developer tooling. Specialist in Angular/React front-ends, Node.js/ASP.NET back-ends, and GenAI integration.',
-            yearsOfExperience: 3,
-            currentCompany: 'GEP Worldwide',
+            title: 'Full-Stack Software Engineer',
             location: 'Mumbai, India',
-            openToWork: true
+            url: SITE + '/resume/',
+            summary: 'Full-stack software engineer with 3+ years building scalable enterprise applications at GEP Worldwide. Ships generative-AI features to production. Author of 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.',
+            experience: [
+                { role: 'Software Engineer', company: 'GEP Worldwide', location: 'Navi Mumbai', start: '2023-06', end: null,
+                  highlights: ['Low-code features with Angular and ASP.NET across 15+ modules; 30% faster feature development', '20% scalability improvement across the full development lifecycle', 'Generative-AI integration; 40% efficiency gain', 'Legacy refactoring; 25% less tech debt, 40% faster bulk processing'] },
+                { role: 'Software Engineer Intern', company: 'GEP Worldwide', location: 'Mumbai', start: '2022-05', end: '2022-07',
+                  highlights: ['UI/UX and automated API testing with React, Node.js and Cypress; 30% less manual QA'] },
+                { role: 'Junior Developer', company: 'Developer Student Clubs, NIT Surat', location: 'Surat', start: '2020-06', end: '2021-06',
+                  highlights: ['Built web applications and mentored peers in JavaScript'] }
+            ],
+            education: [{ degree: 'B.Tech, Computer Science and Engineering', school: 'Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat', start: 2019, end: 2023 }],
+            skills: {
+                languages: ['TypeScript', 'JavaScript', 'Python', 'Java', 'C', 'SQL'],
+                frontend: ['Angular', 'React', 'Next.js', 'Tailwind CSS'],
+                backend: ['Node.js', 'ASP.NET', 'Django', 'Spring Boot', 'REST', 'GraphQL'],
+                dataAndCloud: ['PostgreSQL', 'MongoDB', 'SQL Server', 'Redis', 'Kafka', 'AWS', 'Azure'],
+                devops: ['Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions'],
+                ai: ['LLM APIs', 'Generative-AI integration', 'Model Context Protocol (MCP)', 'WebMCP']
+            }
         };
 
         var PROJECTS = [
-            {
-                name: 'ECIP',
-                fullName: 'Enterprise Code Intelligence Platform',
-                description: 'An AI-powered search engine for code — helps developers instantly find relevant context across 50+ large repositories without losing their place. 8 independent microservices delivering semantically-aware context to AI assistants (GitHub Copilot, Cursor, Claude Code) via MCP.',
-                techStack: ['TypeScript', 'Node.js', 'PostgreSQL', 'pgvector', 'Redis', 'Kafka', 'Docker', 'Kubernetes', 'Voyage AI'],
-                highlights: ['Branch-aware LSP: Tree-sitter + Voyage AI embeddings (1024-dim), p95 475ms', '19-container Docker stack, 1 434+ unit tests', 'Cross-repo MCP Server federation with registry-based discovery', 'Ed25519 license signing, Stripe metering, FeatureGate'],
-                githubUrl: 'https://github.com/MadMaxINDIAN',
-                status: 'active'
-            },
-            {
-                name: 'E-Commerce Platform',
-                description: 'Modular full-stack e-commerce starter with payment integration. 50% faster project setup vs. hand-rolled solutions.',
-                techStack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Docker'],
-                githubUrl: 'https://github.com/MadMaxINDIAN',
-                status: 'private'
-            },
-            {
-                name: 'Loan Management Software',
-                description: 'Enterprise-grade financial operations platform. Reduced manual tracking by 70% and data entry errors by 60%.',
-                techStack: ['Angular', 'Node.js', 'MongoDB', 'AWS'],
-                githubUrl: 'https://github.com/MadMaxINDIAN',
-                status: 'private'
-            }
+            { name: 'ECIP — Enterprise Code Intelligence Platform', type: 'platform', status: 'active, private source', years: '2025–present',
+              summary: '8 TypeScript microservices that index 50+ repositories and serve branch-aware code context to GitHub Copilot, Cursor and Claude Code over MCP. 475 ms p95 retrieval, 1,434+ unit tests.',
+              stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'pgvector', 'Redis', 'Kafka', 'Tree-sitter', 'Voyage AI', 'Docker', 'Kubernetes'],
+              url: SITE + '/projects/ecip/' },
+            { name: 'MongoDB Architect', type: 'VS Code extension', installs: '197+',
+              summary: 'Visual MongoDB schema modeler with export to Mongoose, TypeScript and JSON Schema.',
+              url: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.mongodb-architect',
+              source: 'https://github.com/MadMaxINDIAN/mongodb-architect' },
+            { name: 'Data Format Converter', type: 'VS Code extension', installs: '49+',
+              summary: 'JSON, XML and YAML conversion inside VS Code.',
+              url: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.data-converter-vscode' },
+            { name: 'JSON Mapper', type: 'VS Code extension', installs: '34+',
+              summary: 'Visual JSON transformation with 20+ built-in functions.',
+              url: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.json-mapper-vscode' },
+            { name: 'E-commerce platform', type: 'application', status: 'private',
+              summary: 'Modular full-stack e-commerce starter with payments; 50% faster project setup.',
+              stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Docker'] },
+            { name: 'Loan management software', type: 'application', status: 'private',
+              summary: 'Lending operations app; 70% less manual tracking, 60% fewer data-entry errors.',
+              stack: ['Angular', 'Node.js', 'MongoDB', 'AWS'] }
         ];
 
-        var EXTENSIONS = [
-            {
-                name: 'MongoDB Architect',
-                vsCodeId: 'Naman09Khater.mongodb-architect',
-                description: 'Visual schema modeler for MongoDB inside VS Code. Drag-and-drop canvas with one-click export to Mongoose, TypeScript interfaces, and JSON Schema.',
-                features: ['Drag-and-drop schema editor', 'Relationship visualization', 'One-click exports: Mongoose, TypeScript, JSON Schema', 'Real-time validation'],
-                installs: '197+',
-                marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.mongodb-architect',
-                githubUrl: 'https://github.com/MadMaxINDIAN/mongodb-architect'
-            },
-            {
-                name: 'Data Format Converter',
-                vsCodeId: 'Naman09Khater.data-converter-vscode',
-                description: 'One-click JSON ↔ XML ↔ YAML converter living inside VS Code. No copy-paste to external tools needed.',
-                features: ['JSON ↔ XML', 'JSON ↔ YAML', 'XML ↔ YAML', 'Inline editor conversion'],
-                installs: '49+',
-                marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.data-converter-vscode'
-            },
-            {
-                name: 'JSON Mapper',
-                vsCodeId: 'Naman09Khater.json-mapper-vscode',
-                description: 'Visual JSON transformation with 20+ pre-built functions and custom code support for ETL workflows.',
-                features: ['20+ pre-built transform functions', 'Custom code support', 'Visual field-mapping interface', 'ETL workflow support'],
-                installs: '34+',
-                marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.json-mapper-vscode'
-            }
-        ];
-
-        var SKILLS = {
-            languages: ['Python', 'Java', 'C', 'JavaScript', 'TypeScript', 'SQL'],
-            frontend: ['React', 'Angular', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
-            backend: ['Node.js', 'ASP.NET', 'Django', 'Spring Boot', 'REST APIs', 'GraphQL'],
-            cloudAndDatabases: ['AWS (EC2, S3, Lambda)', 'Azure', 'MongoDB', 'PostgreSQL', 'SQL Server'],
-            devopsAndTools: ['Docker', 'Jenkins', 'Git', 'GitHub Actions', 'CI/CD', 'VS Code Extension API'],
-            aiMl: ['Generative AI Integration', 'LLM APIs', 'Model Context Protocol (MCP)'],
-            agenticWeb: ['WebMCP (W3C browser-native tool API, navigator.modelContext)', 'Anthropic MCP (JSON-RPC, stdio/SSE transport)', 'Google Managed MCP (remote MCP servers, gRPC transport)', 'MCP Server development']
-        };
-
-        var CONTACT = {
-            email: 'naman22khater@gmail.com',
-            linkedin: 'https://www.linkedin.com/in/naman-22-khater/',
-            github: 'https://github.com/MadMaxINDIAN',
-            vsCodeMarketplace: 'https://marketplace.visualstudio.com/publishers/Naman09Khater'
-        };
-
-        // ── Helper ─────────────────────────────────────────────────────────────
-        function ok(obj) {
+        function result(obj) {
             return { content: [{ type: 'text', text: JSON.stringify(obj, null, 2) }] };
         }
 
-        // ── Register tools ────────────────────────────────────────────────────
-        navigator.modelContext.registerTool({
-            name: 'getProfile',
-            description: 'Returns Naman Khater\'s professional profile: name, role, bio, years of experience, current company, location, and openToWork status.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () { return ok(PROFILE); }
-        });
-
-        navigator.modelContext.registerTool({
-            name: 'listProjects',
-            description: 'Returns all portfolio projects (ECIP, E-Commerce Platform, Loan Management Software) with name, description, tech stack, GitHub URL, and status.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () { return ok(PROJECTS); }
-        });
-
-        navigator.modelContext.registerTool({
-            name: 'listExtensions',
-            description: 'Returns the 3 published VS Code extensions (MongoDB Architect, Data Format Converter, JSON Mapper) with name, description, features, install count, and Marketplace URL.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () { return ok(EXTENSIONS); }
-        });
-
-        navigator.modelContext.registerTool({
-            name: 'getSkills',
-            description: 'Returns technical skills grouped by category: languages, frontend, backend, cloudAndDatabases, devopsAndTools, aiMl, agenticWeb.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () { return ok(SKILLS); }
-        });
-
-        navigator.modelContext.registerTool({
-            name: 'getContact',
-            description: 'Returns contact information: email, LinkedIn URL, GitHub URL, and VS Code Marketplace URL.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () { return ok(CONTACT); }
-        });
-
-        navigator.modelContext.registerTool({
-            name: 'checkAvailability',
-            description: 'Returns current job-seeking status: openToWork flag, target roles, preferred work type, and location.',
-            inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
-            readOnly: true,
-            execute: function () {
-                return ok({
-                    openToWork: true,
-                    seekingRoles: ['Full-Stack Engineer', 'Backend Engineer', 'Senior SDE'],
-                    preferredWorkType: 'Remote/Hybrid',
-                    location: 'Mumbai, India',
-                    note: 'Targeting 30–50% compensation growth. Open to product-led companies.'
-                });
+        var TOOLS = [
+            {
+                name: 'get_resume',
+                description: "Get Naman Khater's resume as structured data: summary, experience, education and skills. Optionally return one section only.",
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        section: { type: 'string', enum: ['all', 'summary', 'experience', 'education', 'skills'], description: 'Section to return. Defaults to all.' }
+                    },
+                    additionalProperties: false
+                },
+                annotations: { readOnlyHint: true },
+                execute: function (input) {
+                    var section = (input && input.section) || 'all';
+                    if (section === 'all') return result(RESUME);
+                    var out = { name: RESUME.name, url: RESUME.url };
+                    out[section] = RESUME[section];
+                    return result(out);
+                }
+            },
+            {
+                name: 'list_projects',
+                description: "List Naman Khater's projects (ECIP, VS Code extensions, applications) with a summary, stack, install counts and links.",
+                inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+                annotations: { readOnlyHint: true },
+                execute: function () { return result(PROJECTS); }
+            },
+            {
+                name: 'contact',
+                description: 'Get ways to contact Naman Khater. If a message is given, also returns a ready-to-send mailto: link for the user to open. This tool never sends anything itself.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        message: { type: 'string', description: 'Message body for the email draft.' },
+                        subject: { type: 'string', description: 'Email subject. Defaults to "Hello from namankhater.com".' },
+                        sender_name: { type: 'string', description: "The sender's name, added to the signature." }
+                    },
+                    additionalProperties: false
+                },
+                annotations: { readOnlyHint: true },
+                execute: function (input) {
+                    input = input || {};
+                    var out = {
+                        email: EMAIL,
+                        linkedin: 'https://www.linkedin.com/in/naman-22-khater/',
+                        github: 'https://github.com/MadMaxINDIAN',
+                        preferred: 'email'
+                    };
+                    if (input.message) {
+                        var body = input.message + (input.sender_name ? '\n\n— ' + input.sender_name : '');
+                        out.mailto = 'mailto:' + EMAIL +
+                            '?subject=' + encodeURIComponent(input.subject || 'Hello from namankhater.com') +
+                            '&body=' + encodeURIComponent(body);
+                        out.note = 'Open the mailto link to send. Nothing has been sent.';
+                    }
+                    return result(out);
+                }
             }
-        });
+        ];
 
-        // ── Update terminal status line ────────────────────────────────────────
-        var toolCount = Object.keys(navigator.modelContext._tools || {}).length;
-        var nativeSupport = !!(window._webmcpNative);   // set to true if browser provided the API
-        var statusEl = document.getElementById('webmcp-status-line');
-        if (statusEl) {
-            var toolNames = PROFILE ? ['getProfile','listProjects','listExtensions','getSkills','getContact','checkAvailability'] : [];
-            statusEl.textContent = '✓ navigator.modelContext registered — 6 tools: ' + toolNames.join(', ');
+        // ── Register ──────────────────────────────────────────────────────────
+        var native = 'modelContext' in navigator && !!navigator.modelContext;
+        var registered = [];
+        var errors = [];
+
+        if (!native) {
+            // Polyfill: same shape as the native API, plus helpers for testing in the console.
+            var store = {};
+            navigator.modelContext = {
+                registerTool: function (def) { store[def.name] = def; },
+                provideContext: function (ctx) { (ctx.tools || []).forEach(function (t) { store[t.name] = t; }); },
+                listTools: function () { return Object.keys(store); },
+                callTool: function (name, input) {
+                    if (!store[name]) throw new Error('Unknown tool: ' + name);
+                    return store[name].execute(input || {});
+                },
+                polyfill: true
+            };
+        }
+
+        var mc = navigator.modelContext;
+        try {
+            if (typeof mc.registerTool === 'function') {
+                TOOLS.forEach(function (tool) {
+                    try {
+                        var r = mc.registerTool(tool);
+                        if (r && typeof r.then === 'function') {
+                            r.catch(function (e) { errors.push(tool.name + ': ' + (e && e.message || e)); render(); });
+                        }
+                        registered.push(tool.name);
+                    } catch (e) {
+                        errors.push(tool.name + ': ' + (e && e.message || e));
+                    }
+                });
+            } else if (typeof mc.provideContext === 'function') {
+                mc.provideContext({ tools: TOOLS });
+                registered = TOOLS.map(function (t) { return t.name; });
+            } else {
+                errors.push('navigator.modelContext has no registerTool or provideContext');
+            }
+        } catch (e) {
+            errors.push(e && e.message || String(e));
+        }
+
+        // ── Show the result in the desktop terminal ───────────────────────────
+        function render() {
+            var status = document.getElementById('webmcp-status-line');
+            var sample = document.getElementById('webmcp-sample-line');
+            if (!status) return;
+            if (registered.length) {
+                status.textContent = '✓ ' + registered.length + ' tools registered (' + (native ? 'native WebMCP' : 'polyfill') + '): ' + registered.join(', ');
+                status.style.color = 'var(--green)';
+            } else {
+                status.textContent = '✗ WebMCP tools not registered';
+                status.style.color = 'var(--pink)';
+            }
+            if (sample) {
+                if (errors.length) {
+                    sample.textContent = '  error: ' + errors.join('; ');
+                    sample.style.color = 'var(--pink)';
+                } else {
+                    var projects = JSON.parse(TOOLS[1].execute({}).content[0].text);
+                    sample.textContent = '$ list_projects() → ' + projects.length + ' projects: ' +
+                        projects.slice(0, 3).map(function (p) { return p.name.split(' — ')[0]; }).join(', ') + ', …';
+                }
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', render);
+        } else {
+            render();
         }
     })();
     </script>
