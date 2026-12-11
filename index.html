@@ -1935,8 +1935,7 @@
             z-index: 3000;
             overflow-y: auto;
             display: flex;
-            align-items: center;
-            padding: 48px 24px;
+            padding: 48px 40px;
             background:
                 radial-gradient(circle at 85% 10%, rgba(145, 94, 255, .28), transparent 45%),
                 radial-gradient(circle at 5% 100%, rgba(0, 212, 255, .16), transparent 50%),
@@ -1944,69 +1943,153 @@
             color: #dde4fb;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
-        .intro-inner { max-width: 720px; margin: auto; width: 100%; }
+        .intro-inner {
+            margin: auto;
+            width: 100%;
+            max-width: 1180px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 56px;
+            align-items: center;
+        }
         .intro-skip {
             position: absolute; left: 16px; top: -60px; z-index: 3001;
             background: #3fd0ff; color: #050816; font-weight: 700;
             padding: 10px 16px; border-radius: 8px; text-decoration: none;
         }
         .intro-skip:focus { top: 16px; }
-        .intro-eyebrow {
-            font: 600 14px/1.5 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-            color: #3fd0ff; letter-spacing: .5px; margin: 0 0 14px;
-        }
-        #intro h1 {
-            font-size: clamp(2.6rem, 8vw, 4.6rem);
-            line-height: 1.02; letter-spacing: -1.5px;
-            color: #fff; margin: 0 0 20px; font-weight: 700;
-        }
-        .intro-summary { font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.6; color: #b8c2e0; margin: 0 0 28px; max-width: 62ch; }
-        .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
-        .intro-btn {
+        .intro-pill {
             display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 14px; margin: 0 0 22px;
+            border: 1px solid rgba(0, 255, 136, .35); border-radius: 999px;
+            background: rgba(0, 255, 136, .08);
+            color: #7dffc0; font-size: 14px; font-weight: 600;
+        }
+        .intro-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+        #intro h1 {
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            line-height: 1.02; letter-spacing: -1.5px;
+            color: #fff; margin: 0 0 12px; font-weight: 700;
+        }
+        .intro-role {
+            font: 600 15px/1.5 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+            color: #3fd0ff; letter-spacing: .3px; margin: 0 0 18px;
+        }
+        .intro-summary { font-size: clamp(1.05rem, 1.8vw, 1.2rem); line-height: 1.55; color: #b8c2e0; margin: 0 0 26px; max-width: 46ch; }
+        .intro-stats {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; max-width: 520px;
+        }
+        .intro-stats li {
+            padding: 12px 14px; border-radius: 12px;
+            border: 1px solid rgba(221, 228, 251, .12); background: rgba(255, 255, 255, .03);
+        }
+        .intro-stats strong { display: block; font-size: 1.5rem; line-height: 1.2; color: #fff; font-weight: 700; }
+        .intro-stats span { display: block; font-size: 13px; line-height: 1.35; color: #9aa3c4; margin-top: 2px; }
+        .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+        .intro-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             padding: 12px 22px; border-radius: 10px;
             font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2;
             text-decoration: none; cursor: pointer;
             border: 1px solid #3fd0ff; color: #3fd0ff; background: transparent;
         }
         .intro-btn.primary { background: #3fd0ff; color: #050816; }
-        .intro-btn.ghost { border-color: rgba(221, 228, 251, .3); color: #dde4fb; }
         .intro-btn:hover { filter: brightness(1.1); }
-        .intro-btn:focus-visible, .intro-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .intro-btn:focus-visible, .intro-links a:focus-visible, .intro-preview:focus-visible, .intro-open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
         .intro-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; margin: 0; padding: 0; list-style: none; }
         .intro-links a { color: #9aa3c4; text-underline-offset: 3px; }
         .intro-links a:hover { color: #fff; }
+
+        /* Preview of the interactive site */
+        .intro-showcase { display: flex; flex-direction: column; gap: 18px; }
+        .intro-showcase[hidden] { display: none; }
+        .intro-preview {
+            display: block; width: 100%; padding: 0; margin: 0; cursor: pointer;
+            border: 1px solid rgba(221, 228, 251, .16); border-radius: 14px; overflow: hidden;
+            background: #0f1430;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(63, 208, 255, .06);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .intro-preview:hover { transform: translateY(-4px); box-shadow: 0 36px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(63, 208, 255, .35); }
+        .intro-preview img { display: block; width: 100%; height: auto; }
+        .intro-open {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 16px 24px; border: 0; border-radius: 12px; cursor: pointer;
+            font-family: inherit; font-size: 17px; font-weight: 700; color: #050816;
+            background: linear-gradient(90deg, #3fd0ff, #a98bff);
+            box-shadow: 0 10px 30px rgba(63, 208, 255, .25);
+        }
+        .intro-open:hover { filter: brightness(1.08); }
+        .intro-open .on-phone { display: none; }
+        .intro-hint { margin: -6px 0 0; text-align: center; font-size: 13px; color: #8790b0; }
+
+        @media (max-width: 960px) {
+            #intro { padding: 40px 24px; }
+            .intro-inner { grid-template-columns: 1fr; gap: 36px; max-width: 640px; }
+        }
+        @media (max-width: 768px) {
+            .intro-open .on-desktop { display: none; }
+            .intro-open .on-phone { display: inline; }
+            .intro-showcase { gap: 14px; }
+            .intro-open { order: -1; }
+            .intro-hint { order: -1; margin: -4px 0 4px; }
+            .intro-preview { max-width: 220px; margin: 0 auto; border-radius: 24px; }
+        }
         @media (max-width: 520px) {
-            #intro { align-items: flex-start; padding-top: 56px; }
-            .intro-btn { flex: 1 1 auto; justify-content: center; }
+            #intro { padding: 32px 20px 40px; }
+            .intro-stats { gap: 8px; }
+            .intro-stats li { padding: 10px; }
+            .intro-stats strong { font-size: 1.25rem; }
+            .intro-stats span { font-size: 12px; }
+            .intro-btn { flex: 1 1 auto; }
         }
     </style>
 </head>
 <body>
-    <!-- Plain first screen: who, what, and the two things most visitors want -->
+    <!-- Plain first screen: who, what, proof, and a way into the interactive site -->
     <section id="intro" aria-labelledby="intro-name">
         <a class="intro-skip" href="/resume/">Skip to resume</a>
         <div class="intro-inner">
-            <p class="intro-eyebrow">Full-Stack Software Engineer · GEP Worldwide · Mumbai</p>
-            <h1 id="intro-name">Naman Khater</h1>
-            <p class="intro-summary">I build enterprise web apps with Angular, ASP.NET, React and Node.js, and ship generative-AI features to production. On the side I make developer tools: three VS Code extensions with 280+ installs, and ECIP, which gives AI coding assistants precise context across 50+ repositories. Open to Senior SDE and full-stack roles, in India or remote.</p>
-            <div class="intro-actions">
-                <a class="intro-btn primary" href="/resume/">Resume</a>
-                <a class="intro-btn" href="mailto:naman22khater@gmail.com">Contact</a>
-                <button class="intro-btn ghost" type="button" id="enterDesktopBtn" onclick="enterDesktop()" hidden>Explore the interactive site →</button>
+            <div class="intro-text">
+                <p class="intro-pill">Open to Senior SDE roles · India or remote</p>
+                <h1 id="intro-name">Naman Khater</h1>
+                <p class="intro-role">Full-Stack Software Engineer · GEP Worldwide · Mumbai</p>
+                <p class="intro-summary">I build enterprise web apps and the developer tools that give AI coding assistants the right context.</p>
+                <ul class="intro-stats" aria-label="Highlights">
+                    <li><strong>280+</strong><span>VS Code extension installs</span></li>
+                    <li><strong>50+</strong><span>repos indexed by ECIP</span></li>
+                    <li><strong>475 ms</strong><span>p95 code-context search</span></li>
+                </ul>
+                <div class="intro-actions">
+                    <a class="intro-btn primary" href="/resume/">Resume</a>
+                    <a class="intro-btn" href="mailto:naman22khater@gmail.com">Contact</a>
+                </div>
+                <ul class="intro-links" aria-label="More">
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/projects/ecip/">ECIP case study</a></li>
+                    <li><a href="/projects/">All projects</a></li>
+                    <li><a href="https://www.linkedin.com/in/naman-22-khater/" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/MadMaxINDIAN" rel="noopener">GitHub</a></li>
+                </ul>
             </div>
-            <ul class="intro-links" aria-label="More">
-                <li><a href="/about/">About</a></li>
-                <li><a href="/projects/ecip/">ECIP case study</a></li>
-                <li><a href="/projects/">All projects</a></li>
-                <li><a href="https://www.linkedin.com/in/naman-22-khater/" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://github.com/MadMaxINDIAN" rel="noopener">GitHub</a></li>
-            </ul>
+            <!-- Shown only when JavaScript runs, because the interactive site needs it -->
+            <div class="intro-showcase" id="introShowcase" hidden>
+                <button class="intro-preview" type="button" onclick="enterDesktop()" aria-label="Open the interactive site">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="/assets/preview-phone.webp" width="390" height="500">
+                        <img src="/assets/preview-desktop.webp" width="960" height="600" alt="Preview of the interactive site: a desktop with VS Code, Terminal, LinkedIn and GitHub windows">
+                    </picture>
+                </button>
+                <button class="intro-open" type="button" onclick="enterDesktop()">
+                    <span class="on-desktop">Open the interactive desktop</span><span class="on-phone">Open the interactive phone</span> <span aria-hidden="true">→</span>
+                </button>
+                <p class="intro-hint">A portfolio you can click around in.</p>
+            </div>
         </div>
     </section>
     <script>
-        // The interactive desktop needs JavaScript, so its button is only shown when JS runs.
-        document.getElementById('enterDesktopBtn').hidden = false;
+        document.getElementById('introShowcase').hidden = false;
         function enterDesktop() {
             document.documentElement.classList.add('intro-closed');
             try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
@@ -2406,11 +2489,11 @@ export class JSONMapper {
                                         <span style="width:7px;height:7px;border-radius:50%;background:#00c878;display:inline-block;"></span>
                                         <span style="color:#00c878;font-size:11px;font-weight:600;">Open to Work</span>
                                     </div>
-                                    <p style="color: var(--text-dim); font-size: 11px; margin-bottom: 16px; font-style: italic;">Seeking full-stack / Senior SDE roles in product-led companies — open to remote or hybrid. Targeting 30–50% compensation growth.</p>
+                                    <p style="color: var(--text-dim); font-size: 11px; margin-bottom: 16px; font-style: italic;">Seeking full-stack / Senior SDE roles in product-led companies — open to remote or hybrid.</p>
 
                                     <div class="resume-section">
                                         <div class="resume-section-title">PROFESSIONAL SUMMARY</div>
-                                        <p style="color: var(--text-dim); font-size: 12px; line-height: 1.6;">Full-stack software engineer with 3+ years of experience building scalable enterprise applications. Proven track record of accelerating feature delivery, improving system performance, and successfully integrating generative AI solutions. Published 3 VS Code extensions with 280+ installs. Seeking 30-50% compensation increase with Senior SDE/Analyst/FDE roles in India or remote.</p>
+                                        <p style="color: var(--text-dim); font-size: 12px; line-height: 1.6;">Full-stack software engineer with 3+ years of experience building scalable enterprise applications. Proven track record of accelerating feature delivery, improving system performance, and successfully integrating generative AI solutions. Published 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.</p>
                                     </div>
 
                                     <div class="resume-section">
