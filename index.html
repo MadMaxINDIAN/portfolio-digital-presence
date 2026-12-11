@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Naman Khater — Full-Stack Software Engineer</title>
 
+    <!-- Start downloading the first-screen preview right away (it is the largest element on screen),
+         instead of waiting for the script that reveals it. One image per screen size. -->
+    <link rel="preload" as="image" href="/assets/preview-phone.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/preview-desktop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+
     <!-- Skip the intro screen for return visits in this tab, or when linked to /#desktop -->
     <script>
         try {
@@ -2078,7 +2083,7 @@
                 <button class="intro-preview" type="button" onclick="enterDesktop()" aria-label="Open the interactive site">
                     <picture>
                         <source media="(max-width: 768px)" srcset="/assets/preview-phone.webp" width="390" height="500">
-                        <img src="/assets/preview-desktop.webp" width="960" height="600" alt="Preview of the interactive site: a desktop with VS Code, Terminal, LinkedIn and GitHub windows">
+                        <img src="/assets/preview-desktop.webp" width="960" height="600" fetchpriority="high" alt="Preview of the interactive site: a desktop with VS Code, Terminal, LinkedIn and GitHub windows">
                     </picture>
                 </button>
                 <button class="intro-open" type="button" onclick="enterDesktop()">
