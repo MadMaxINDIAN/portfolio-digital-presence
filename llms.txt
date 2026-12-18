@@ -8,6 +8,7 @@
 - [Resume](https://namankhater.com/resume/): experience, projects, skills and education
 - [Projects](https://namankhater.com/projects/): ECIP, WireUp, VS Code extensions and full-stack apps
 - [ECIP case study](https://namankhater.com/projects/ecip/): code-intelligence platform serving context to AI assistants over MCP
+- [Interactive desktop](https://namankhater.com/desktop/): the portfolio as a desktop-style interactive site
 
 ## Contact
 
