@@ -7,7 +7,6 @@
 
     <!-- Start downloading the first-screen preview right away (it is the largest element on screen),
          instead of waiting for the script that reveals it. One image per screen size. -->
-    <link rel="preload" as="image" href="/assets/preview-phone.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" href="/assets/preview-desktop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 
     <!-- Skip the intro screen for return visits in this tab, or when linked to /#desktop -->
@@ -79,7 +78,7 @@
                     "alternateName": ["SVNIT", "NIT Surat"]
                 },
                 "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
-                "knowsAbout": ["Full-stack web development", "TypeScript", "JavaScript", "Angular", "React", "Node.js", "ASP.NET", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "VS Code extension development", "Model Context Protocol (MCP)", "Generative AI integration", "Code search and retrieval"],
+                "knowsAbout": ["Full-stack web development", "TypeScript", "JavaScript", "Angular", "React", "Node.js", "ASP.NET", "C#", ".NET", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "VS Code extension development", "Model Context Protocol (MCP)", "Generative AI integration", "Code search and retrieval"],
                 "sameAs": [
                     "https://www.linkedin.com/in/naman-22-khater/",
                     "https://github.com/MadMaxINDIAN",
@@ -2082,8 +2081,8 @@
             <div class="intro-showcase" id="introShowcase" hidden>
                 <button class="intro-preview" type="button" onclick="enterDesktop()" aria-label="Open the interactive site">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="/assets/preview-phone.webp" width="390" height="500">
-                        <img src="/assets/preview-desktop.webp" width="960" height="600" fetchpriority="high" alt="Preview of the interactive site: a desktop with VS Code, Terminal, LinkedIn and GitHub windows">
+                        <source media="(min-width: 769px)" srcset="/assets/preview-desktop.webp" width="960" height="600">
+                        <img data-phone-src="/assets/preview-phone.webp" width="390" height="500" decoding="async" alt="Preview of the interactive site: a desktop with VS Code, Terminal, LinkedIn and GitHub windows">
                     </picture>
                 </button>
                 <button class="intro-open" type="button" onclick="enterDesktop()">
@@ -2095,6 +2094,17 @@
     </section>
     <script>
         document.getElementById('introShowcase').hidden = false;
+        // Phones only: fetch the phone preview when it scrolls into view. Desktop gets its image from the <source> above.
+        (function () {
+            var img = document.querySelector('.intro-preview img[data-phone-src]');
+            if (!img || !window.matchMedia('(max-width: 768px)').matches) return;
+            function load() { img.src = img.getAttribute('data-phone-src'); }
+            if (!('IntersectionObserver' in window)) { load(); return; }
+            var io = new IntersectionObserver(function (entries) {
+                if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+            });
+            io.observe(img);
+        })();
         function enterDesktop() {
             document.documentElement.classList.add('intro-closed');
             try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
@@ -2209,7 +2219,7 @@
 <span class="terminal-output">Naman Khater — Full-Stack Software Engineer</span>
 
 <span class="terminal-prompt">naman@macbook ~ %</span> <span class="terminal-output">cat about.txt</span>
-<span class="terminal-output">3+ years at GEP Worldwide building scalable enterprise apps.
+<span class="terminal-output">3.5+ years at GEP Worldwide building scalable enterprise apps.
 Accelerated feature delivery by 30%.
 Improved system performance by 20%.
 Integrated GenAI — 40% efficiency boost.
@@ -2219,7 +2229,7 @@ Building developer tools that developers actually love.</span>
 
 <span class="terminal-prompt">naman@macbook ~ %</span> <span class="terminal-output">cat stats.json</span>
 <span class="terminal-output">{
-  "experience": "3+ years",
+  "experience": "3.5+ years",
   "extensions": 3,
   "installs": "280+",
   "modules": "15+",
@@ -2292,18 +2302,18 @@ Building developer tools that developers actually love.</span>
                             <div id="vscode-content-readme">
                                 <h2 style="color: var(--cyan); margin-bottom: 16px;">Naman Khater</h2>
                                 <p style="color: var(--text-dim); margin-bottom: 12px;">Software Engineer | VS Code Extension Creator | 280+ Installs</p>
-                                <p style="margin-bottom: 20px;">Full-stack engineer with 3+ years at GEP Worldwide, passionate about building scalable enterprise solutions and developer tools that developers actually love.</p>
+                                <p style="margin-bottom: 20px;">Full-stack engineer with 3.5+ years at GEP Worldwide, passionate about building scalable enterprise solutions and developer tools that developers actually love.</p>
 
                                 <h3 style="color: var(--text); margin: 20px 0 12px;">Experience Highlights</h3>
                                 <ul style="margin-left: 20px; margin-bottom: 16px;">
-                                    <li>30% acceleration in feature delivery</li>
-                                    <li>20% improvement in system performance</li>
-                                    <li>40% efficiency boost with GenAI integration</li>
-                                    <li>25% tech debt reduction through legacy refactoring</li>
+                                    <li>~30% faster feature delivery with a config-driven UI generator</li>
+                                    <li>~20% better scalability owning config-driven platform modules end to end</li>
+                                    <li>~40% efficiency gain from a RAG pipeline built with the GenAI team</li>
+                                    <li>~40% faster bulk processing and 25% less tech debt via async worker queues and query tuning</li>
                                 </ul>
 
                                 <h3 style="color: var(--text); margin: 20px 0 12px;">Skills</h3>
-                                <p style="color: var(--text-dim);">Python, Java, JavaScript, TypeScript, React, Angular, Node.js, ASP.NET, AWS, Docker, MongoDB, PostgreSQL, and more.</p>
+                                <p style="color: var(--text-dim);">Python, Java, JavaScript, TypeScript, React, Angular, Node.js, C#, .NET, ASP.NET, AWS, Docker, MongoDB, PostgreSQL, and more.</p>
                             </div>
 
                             <!-- VS Code Extensions Content -->
@@ -2498,7 +2508,7 @@ export class JSONMapper {
 
                                     <div class="resume-section">
                                         <div class="resume-section-title">PROFESSIONAL SUMMARY</div>
-                                        <p style="color: var(--text-dim); font-size: 12px; line-height: 1.6;">Full-stack software engineer with 3+ years of experience building scalable enterprise applications. Proven track record of accelerating feature delivery, improving system performance, and successfully integrating generative AI solutions. Published 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.</p>
+                                        <p style="color: var(--text-dim); font-size: 12px; line-height: 1.6;">Full-stack software engineer with 3.5+ years of experience building scalable enterprise applications. Proven track record of accelerating feature delivery, improving system performance, and successfully integrating generative AI solutions. Published 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.</p>
                                     </div>
 
                                     <div class="resume-section">
@@ -2508,10 +2518,10 @@ export class JSONMapper {
                                             <div class="resume-item-title">Software Engineer</div>
                                             <div class="resume-item-subtitle">GEP Worldwide, Navi Mumbai • Jun 2023 – Present</div>
                                             <div class="resume-item-description">
-                                                • Low-code solutions (Angular, ASP.NET), 30% faster feature development, 15+ modules<br/>
-                                                • Full development lifecycle, 20% scalability improvement<br/>
-                                                • GenAI integration, 40% efficiency boost<br/>
-                                                • Legacy refactoring, 25% tech debt reduction, 40% faster bulk processing<br/>
+                                                • Config-driven UI generator (Angular, ASP.NET) rendering module screens from declarative configs: ~30% faster feature development, 15+ modules<br/>
+                                                • Full lifecycle, architecture to deployment, of config-driven platform modules: ~20% scalability improvement<br/>
+                                                • RAG pipeline with embedding search, built with the GenAI team: ~40% efficiency boost for end users<br/>
+                                                • Async worker queues replacing synchronous batch jobs, plus query tuning in legacy modules: ~40% faster bulk processing, 25% tech debt reduction<br/>
                                                 • Record-setting onboarding (20% less time)
                                             </div>
                                         </div>
@@ -2543,7 +2553,7 @@ export class JSONMapper {
 
                                     <div class="resume-section">
                                         <div class="resume-section-title">SKILLS</div>
-                                        <p style="color: var(--text-dim); font-size: 12px;">Python, Java, JavaScript, TypeScript, React, Angular, Next.js, Node.js, ASP.NET, SQL, MongoDB, PostgreSQL, AWS, Azure, Docker, Jenkins, Git, GitHub Actions, CI/CD, VS Code Extension API, Generative AI/LLM APIs, Model Context Protocol (MCP)</p>
+                                        <p style="color: var(--text-dim); font-size: 12px;">Python, Java, JavaScript, TypeScript, React, Angular, Next.js, Node.js, C#, .NET, ASP.NET, SQL, MongoDB, PostgreSQL, AWS, Azure, Docker, Jenkins, Git, GitHub Actions, CI/CD, VS Code Extension API, Generative AI/LLM APIs, Model Context Protocol (MCP)</p>
                                     </div>
 
                                     <div class="resume-section">
@@ -2682,7 +2692,7 @@ export class JSONMapper {
                         <div class="search-result">
                             <div class="search-title">Languages</div>
                             <div class="search-url">namankhater.com › skills › languages</div>
-                            <div class="search-desc">Python, Java, C, JavaScript, TypeScript, SQL</div>
+                            <div class="search-desc">Python, Java, C, C#, JavaScript, TypeScript, SQL</div>
                         </div>
 
                         <div class="search-result">
@@ -2694,7 +2704,7 @@ export class JSONMapper {
                         <div class="search-result">
                             <div class="search-title">Backend</div>
                             <div class="search-url">namankhater.com › skills › backend</div>
-                            <div class="search-desc">Node.js, ASP.NET, Django, Spring Boot, REST APIs, GraphQL</div>
+                            <div class="search-desc">Node.js, .NET (ASP.NET), Django, Spring Boot, REST APIs, GraphQL</div>
                         </div>
 
                         <div class="search-result">
@@ -2794,6 +2804,23 @@ export class JSONMapper {
                             <div class="language-bar" style="width: 5%; background: #555;"></div>
                         </div>
                         <div style="font-size: 11px; color: var(--text-dim); margin-top: 8px;">TypeScript 78% • JavaScript 12% • Docker 5% • Other 5%</div>
+                    </div>
+
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <div class="repo-name">WireUp</div>
+                            <div class="repo-badge" style="background:rgba(100,100,100,0.2);color:var(--text-dim);">2026</div>
+                        </div>
+                        <div class="repo-meta">System design practice platform • Solo project</div>
+                        <div class="repo-desc">System design practice with a React Flow canvas and 3-layer grading: structural checks, rubric assertions, then Claude.</div>
+                        <div class="repo-desc">Built with a multi-agent Claude Code workflow: planning, architecture, review and QA agents coordinated through shared task files.</div>
+                        <div class="repo-stack">
+                            <div class="stack-tag">TypeScript</div>
+                            <div class="stack-tag">Fastify</div>
+                            <div class="stack-tag">PostgreSQL / Drizzle</div>
+                            <div class="stack-tag">Redis / BullMQ</div>
+                            <div class="stack-tag">Vitest</div>
+                        </div>
                     </div>
 
                     <div class="repo-card">
@@ -2983,7 +3010,7 @@ export class JSONMapper {
 <span class="terminal-output">Naman Khater — Full-Stack Software Engineer</span>
 
 <span class="terminal-prompt">naman@iphone ~ %</span> <span class="terminal-output">cat about.txt</span>
-<span class="terminal-output">3+ years at GEP Worldwide building scalable enterprise apps.
+<span class="terminal-output">3.5+ years at GEP Worldwide building scalable enterprise apps.
 Accelerated feature delivery by 30%.
 Improved system performance by 20%.
 Integrated GenAI — 40% efficiency boost.
@@ -2993,7 +3020,7 @@ Building developer tools that developers actually love.</span>
 
 <span class="terminal-prompt">naman@iphone ~ %</span> <span class="terminal-output">cat stats.json</span>
 <span class="terminal-output">{
-  "experience": "3+ years",
+  "experience": "3.5+ years",
   "extensions": 3,
   "installs": "280+",
   "modules": "15+",
@@ -3006,7 +3033,7 @@ Building developer tools that developers actually love.</span>
                 <div class="reality-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;gap:16px;text-align:center;padding:0 24px;">
                     <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1a1a2e,#2a2a4a);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;">NK</div>
                     <div style="font-size:22px;font-weight:700;color:var(--text);">Naman Khater</div>
-                    <div style="font-size:14px;color:var(--text-dim);line-height:1.5;">Full-Stack Software Engineer<br>3+ years at GEP Worldwide</div>
+                    <div style="font-size:14px;color:var(--text-dim);line-height:1.5;">Full-Stack Software Engineer<br>3.5+ years at GEP Worldwide</div>
                     <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;margin-top:12px;">
                         <a href="https://www.linkedin.com/in/naman-22-khater/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;background:#0a66c2;color:#fff;border-radius:14px;text-decoration:none;font-size:15px;font-weight:600;">in &nbsp;Open LinkedIn</a>
                         <a href="https://github.com/MadMaxINDIAN" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;background:#2d333b;color:#fff;border-radius:14px;text-decoration:none;font-size:15px;font-weight:600;">⑂ &nbsp;Open GitHub</a>
@@ -3125,10 +3152,10 @@ Building developer tools that developers actually love.</span>
                 <div class="experience-item">
                     <div class="experience-title">Software Engineer</div>
                     <div class="experience-company">GEP Worldwide, Navi Mumbai • Jun 2023 – Present</div>
-                    <div class="experience-desc">• Low-code solutions (Angular, ASP.NET), 30% faster feature dev, 15+ modules</div>
-                    <div class="experience-desc">• Full dev lifecycle, 20% scalability improvement</div>
-                    <div class="experience-desc">• GenAI integration, 40% efficiency boost</div>
-                    <div class="experience-desc">• Legacy refactoring, 25% tech debt reduction, 40% faster bulk processing</div>
+                    <div class="experience-desc">• Config-driven UI generator (Angular, ASP.NET) rendering module screens from declarative configs: ~30% faster feature dev, 15+ modules</div>
+                    <div class="experience-desc">• Full lifecycle, architecture to deployment, of config-driven platform modules: ~20% scalability improvement</div>
+                    <div class="experience-desc">• RAG pipeline with embedding search, built with the GenAI team: ~40% efficiency boost for end users</div>
+                    <div class="experience-desc">• Async worker queues replacing synchronous batch jobs, plus query tuning in legacy modules: ~40% faster bulk processing, 25% tech debt reduction</div>
                     <div class="experience-desc">• Record-setting onboarding (20% less time)</div>
                 </div>
 
@@ -3172,7 +3199,7 @@ Building developer tools that developers actually love.</span>
                     <div class="search-result">
                         <div class="search-title">Languages</div>
                         <div class="search-url">namankhater.com › skills › languages</div>
-                        <div class="search-desc">Python, Java, C, JavaScript, TypeScript, SQL</div>
+                        <div class="search-desc">Python, Java, C, C#, JavaScript, TypeScript, SQL</div>
                     </div>
                     <div class="search-result">
                         <div class="search-title">Frontend</div>
@@ -3182,7 +3209,7 @@ Building developer tools that developers actually love.</span>
                     <div class="search-result">
                         <div class="search-title">Backend</div>
                         <div class="search-url">namankhater.com › skills › backend</div>
-                        <div class="search-desc">Node.js, ASP.NET, Django, Spring Boot, REST APIs, GraphQL</div>
+                        <div class="search-desc">Node.js, .NET (ASP.NET), Django, Spring Boot, REST APIs, GraphQL</div>
                     </div>
                     <div class="search-result">
                         <div class="search-title">Cloud & Databases</div>
@@ -3261,6 +3288,23 @@ Building developer tools that developers actually love.</span>
                         <div class="language-bar" style="width: 5%; background: #555;"></div>
                     </div>
                     <div style="font-size: 11px; color: var(--text-dim); margin-top: 8px;">TypeScript 78% • JS 12% • Docker 5% • Other 5%</div>
+                </div>
+
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-name">WireUp</div>
+                        <div class="repo-badge" style="background:rgba(100,100,100,0.2);color:var(--text-dim);">2026</div>
+                    </div>
+                    <div class="repo-meta">System design practice platform • Solo project</div>
+                    <div class="repo-desc">System design practice with a React Flow canvas and 3-layer grading: structural checks, rubric assertions, then Claude.</div>
+                    <div class="repo-desc">Built with a multi-agent Claude Code workflow: planning, architecture, review and QA agents coordinated through shared task files.</div>
+                    <div class="repo-stack">
+                        <div class="stack-tag">TypeScript</div>
+                        <div class="stack-tag">Fastify</div>
+                        <div class="stack-tag">PostgreSQL / Drizzle</div>
+                        <div class="stack-tag">Redis / BullMQ</div>
+                        <div class="stack-tag">Vitest</div>
+                    </div>
                 </div>
 
                 <div class="repo-card">
@@ -3767,10 +3811,10 @@ Building developer tools that developers actually love.</span>
             title: 'Full-Stack Software Engineer',
             location: 'Mumbai, India',
             url: SITE + '/resume/',
-            summary: 'Full-stack software engineer with 3+ years building scalable enterprise applications at GEP Worldwide. Ships generative-AI features to production. Author of 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.',
+            summary: 'Full-stack software engineer with 3.5+ years building scalable enterprise applications at GEP Worldwide. Ships generative-AI features to production. Author of 3 VS Code extensions with 280+ installs. Open to Senior SDE and full-stack roles in India or remote.',
             experience: [
                 { role: 'Software Engineer', company: 'GEP Worldwide', location: 'Navi Mumbai', start: '2023-06', end: null,
-                  highlights: ['Low-code features with Angular and ASP.NET across 15+ modules; 30% faster feature development', '20% scalability improvement across the full development lifecycle', 'Generative-AI integration; 40% efficiency gain', 'Legacy refactoring; 25% less tech debt, 40% faster bulk processing'] },
+                  highlights: ['Config-driven UI generator in Angular and ASP.NET that renders module screens from declarative configurations; about 30% faster feature development across 15+ modules', 'Owned the full development lifecycle, architecture to deployment, of config-driven platform modules; about 20% scalability improvement', 'RAG pipeline with embedding-based semantic search, built with the generative-AI team; about 40% efficiency gain for end users', 'Asynchronous worker queues replacing synchronous batch jobs, plus query tuning in legacy modules; about 40% faster bulk processing, 25% less tech debt'] },
                 { role: 'Software Engineer Intern', company: 'GEP Worldwide', location: 'Mumbai', start: '2022-05', end: '2022-07',
                   highlights: ['UI/UX and automated API testing with React, Node.js and Cypress; 30% less manual QA'] },
                 { role: 'Junior Developer', company: 'Developer Student Clubs, NIT Surat', location: 'Surat', start: '2020-06', end: '2021-06',
@@ -3778,9 +3822,9 @@ Building developer tools that developers actually love.</span>
             ],
             education: [{ degree: 'B.Tech, Computer Science and Engineering', school: 'Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat', start: 2019, end: 2023 }],
             skills: {
-                languages: ['TypeScript', 'JavaScript', 'Python', 'Java', 'C', 'SQL'],
+                languages: ['TypeScript', 'JavaScript', 'C#', 'Python', 'Java', 'C', 'SQL'],
                 frontend: ['Angular', 'React', 'Next.js', 'Tailwind CSS'],
-                backend: ['Node.js', 'ASP.NET', 'Django', 'Spring Boot', 'REST', 'GraphQL'],
+                backend: ['Node.js', '.NET', 'ASP.NET', 'Django', 'Spring Boot', 'REST', 'GraphQL'],
                 dataAndCloud: ['PostgreSQL', 'MongoDB', 'SQL Server', 'Redis', 'Kafka', 'AWS', 'Azure'],
                 devops: ['Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions'],
                 ai: ['LLM APIs', 'Generative-AI integration', 'Model Context Protocol (MCP)', 'WebMCP']
@@ -3792,6 +3836,9 @@ Building developer tools that developers actually love.</span>
               summary: '8 TypeScript microservices that index 50+ repositories and serve branch-aware code context to GitHub Copilot, Cursor and Claude Code over MCP. 475 ms p95 retrieval, 1,434+ unit tests.',
               stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'pgvector', 'Redis', 'Kafka', 'Tree-sitter', 'Voyage AI', 'Docker', 'Kubernetes'],
               url: SITE + '/projects/ecip/' },
+            { name: 'WireUp', type: 'application', status: 'active, no public link yet', years: '2026',
+              summary: 'System design practice with a React Flow canvas and 3-layer grading: structural checks, rubric assertions, then Claude. Built with a multi-agent Claude Code workflow: planning, architecture, review and QA agents coordinated through shared task files.',
+              stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Drizzle', 'Redis', 'BullMQ', 'Vitest'] },
             { name: 'MongoDB Architect', type: 'VS Code extension', installs: '197+',
               summary: 'Visual MongoDB schema modeler with export to Mongoose, TypeScript and JSON Schema.',
               url: 'https://marketplace.visualstudio.com/items?itemName=Naman09Khater.mongodb-architect',
