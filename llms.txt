@@ -1,6 +1,6 @@
 # Naman Khater
 
-> Full-stack software engineer at GEP Worldwide in Mumbai, India. Builds enterprise web apps (C#/.NET, ASP.NET, Angular, React, Node.js), VS Code extensions (280+ installs) and AI developer tooling with the Model Context Protocol. Open to Senior SDE and full-stack roles, India or remote.
+> Full-stack software engineer at GEP Worldwide in Mumbai, India. Builds enterprise web apps (C#/.NET, ASP.NET, Angular, React, Node.js), VS Code extensions (280+ installs) and AI developer tooling with the Model Context Protocol.
 
 ## Pages
 
