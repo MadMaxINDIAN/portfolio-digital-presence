@@ -3473,6 +3473,7 @@ Building developer tools that developers actually love.</span>
 
         // Send message — opens default mail client
         function sendMessage() {
+            if (window.nkContact) { window.nkContact.open(); return; }
             window.location.href = 'mailto:naman22khater@gmail.com?subject=Let%27s%20work%20together!&body=Hi%20Naman%2C%0A%0AI%27d%20love%20to%20connect%20about%20...';
         }
 
@@ -3575,5 +3576,6 @@ Building developer tools that developers actually love.</span>
          Works with a native navigator.modelContext (registerTool or provideContext)
          and falls back to a small polyfill so the tools can be inspected and tested. -->
     <script src="/assets/webmcp.js" defer></script>
+    <script src="/assets/contact.js" defer></script>
 </body>
 </html>
