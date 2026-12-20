@@ -95,7 +95,7 @@
             <div class="actions">
                 <a class="btn primary" href="/resume/">Resume</a>
                 <a class="btn" href="mailto:naman22khater@gmail.com">Contact</a>
-                <a class="btn" href="https://www.linkedin.com/in/naman-22-khater/" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://www.linkedin.com/in/naman-22-khater/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
             </div>
         </section>
 
@@ -130,12 +130,12 @@
                 <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Live from GitHub</p>
                 <h2 id="gh-h">Recent public work</h2>
                 <ul class="gh-list" id="gh-list">
-                    <li><a href="https://github.com/MadMaxINDIAN/portfolio-digital-presence" rel="noopener">portfolio-digital-presence</a></li>
-                    <li><a href="https://github.com/MadMaxINDIAN/multi-agent-architecture" rel="noopener">multi-agent-architecture</a></li>
-                    <li><a href="https://github.com/MadMaxINDIAN/murmur" rel="noopener">murmur</a></li>
+                    <li><a href="https://github.com/MadMaxINDIAN/portfolio-digital-presence" rel="noopener noreferrer" target="_blank">portfolio-digital-presence</a></li>
+                    <li><a href="https://github.com/MadMaxINDIAN/multi-agent-architecture" rel="noopener noreferrer" target="_blank">multi-agent-architecture</a></li>
+                    <li><a href="https://github.com/MadMaxINDIAN/murmur" rel="noopener noreferrer" target="_blank">murmur</a></li>
                 </ul>
                 <p class="gh-note" id="gh-note">Last-push times load from GitHub when this page opens.</p>
-                <a class="more" href="https://github.com/MadMaxINDIAN" rel="noopener">github.com/MadMaxINDIAN →</a>
+                <a class="more" href="https://github.com/MadMaxINDIAN" rel="noopener noreferrer" target="_blank">github.com/MadMaxINDIAN →</a>
             </section>
 
             <article class="tile t-wireup reveal" style="--i:3" aria-labelledby="wu-h">
@@ -151,7 +151,7 @@
                 <p>Open Claude with a ready-made prompt that reads this site's <a href="/llms.txt">llms.txt</a> and resume. Copy the prompt to use any assistant. Browsers with WebMCP can also call this page's <code>get_resume</code>, <code>list_projects</code> and <code>contact</code> tools.</p>
                 <p class="ask-prompt" id="ask-prompt">I'm looking at Naman Khater's portfolio at https://namankhater.com. Read https://namankhater.com/llms.txt and https://namankhater.com/resume/ and tell me, in five bullets, what he has built and what he is strongest at.</p>
                 <div class="ask-actions">
-                    <a class="btn primary" href="https://claude.ai/new?q=I%27m%20looking%20at%20Naman%20Khater%27s%20portfolio%20at%20https%3A//namankhater.com.%20Read%20https%3A//namankhater.com/llms.txt%20and%20https%3A//namankhater.com/resume/%20and%20tell%20me%2C%20in%20five%20bullets%2C%20what%20he%20has%20built%20and%20what%20he%20is%20strongest%20at." target="_blank" rel="noopener">Ask Claude</a>
+                    <a class="btn primary" href="https://claude.ai/new?q=I%27m%20looking%20at%20Naman%20Khater%27s%20portfolio%20at%20https%3A//namankhater.com.%20Read%20https%3A//namankhater.com/llms.txt%20and%20https%3A//namankhater.com/resume/%20and%20tell%20me%2C%20in%20five%20bullets%2C%20what%20he%20has%20built%20and%20what%20he%20is%20strongest%20at." target="_blank" rel="noopener noreferrer">Ask Claude</a>
                     <button class="btn" type="button" id="copy-prompt">Copy prompt</button>
                     <span id="copy-status" role="status" class="gh-note" style="align-self:center"></span>
                 </div>
@@ -180,8 +180,8 @@
             <a href="/resume/">Resume</a>
             <a href="/projects/">Projects</a>
             <a href="mailto:naman22khater@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/naman-22-khater/">LinkedIn</a>
-            <a href="https://github.com/MadMaxINDIAN">GitHub</a>
+            <a href="https://www.linkedin.com/in/naman-22-khater/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/MadMaxINDIAN" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
     </footer>
 
@@ -221,7 +221,7 @@
             var by = {}; repos.forEach(function (r) { by[r.name] = r; });
             var rows = SHOW.filter(function (n) { return by[n]; }).map(function (n) {
                 var r = by[n];
-                return '<li><a href="' + r.html_url + '" rel="noopener">' + r.name + '</a><time datetime="' + r.pushed_at + '">' + ago(r.pushed_at) + '</time></li>';
+                return '<li><a href="' + r.html_url + '" target="_blank" rel="noopener noreferrer">' + r.name + '</a><time datetime="' + r.pushed_at + '">' + ago(r.pushed_at) + '</time></li>';
             });
             if (!rows.length) return;
             document.getElementById('gh-list').innerHTML = rows.join('');

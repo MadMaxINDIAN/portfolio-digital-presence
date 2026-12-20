@@ -2517,7 +2517,7 @@ export class JSONMapper {
                 <div class="reality-content">
                     <div class="search-container">
                         <div class="google-logo">Google</div>
-                        <form class="search-bar" onsubmit="event.preventDefault(); window.open('https://www.google.com/search?q=' + encodeURIComponent(this.querySelector('input').value), '_blank');">
+                        <form class="search-bar" onsubmit="event.preventDefault(); window.open('https://www.google.com/search?q=' + encodeURIComponent(this.querySelector('input').value), '_blank', 'noopener,noreferrer');">
                             <input type="text" class="search-input" placeholder="Search Google..." value="Naman Khater Software Engineer" style="cursor:text;">
                             <button type="submit" style="background:none;border:none;color:var(--cyan);font-size:14px;cursor:pointer;padding:4px 8px;">Search</button>
                         </form>
