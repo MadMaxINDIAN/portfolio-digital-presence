@@ -1,6 +1,9 @@
-# Static site, no build step. The counted links live in netlify/edge-functions.
+# Static site. The build only copies it into dist/, leaving out netlify/ and the
+# package files so they are not served. The counted links live in
+# netlify/edge-functions.
 [build]
-  publish = "."
+  command = "node netlify/build.mjs"
+  publish = "dist"
 
 # Safety net: if the counting code ever fails or is removed, the shared links
 # still open the ECIP page.
