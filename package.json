@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-digital-presence",
+  "private": true,
+  "description": "namankhater.com. The only dependency is for the counted links in netlify/.",
+  "scripts": {
+    "test": "deno test --no-check -A netlify/tests"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

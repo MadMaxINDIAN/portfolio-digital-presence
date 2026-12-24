@@ -1,0 +1,11 @@
+# Static site, no build step. The counted links live in netlify/edge-functions.
+[build]
+  publish = "."
+
+# Safety net: if the counting code ever fails or is removed, the shared links
+# still open the ECIP page.
+[[redirects]]
+  from = "/go/ecip/*"
+  to = "https://claude.ai/artifact/3t19fZgCnsgRmtyxGKtddQ"
+  status = 302
+  force = true
